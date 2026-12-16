@@ -1,10 +1,11 @@
 ##
 # Meant to be used as a processor.
-# Prepends a tag with the sectionId
+# Prepends a tag with the anchor id of the node
 ##
 prototype(CodeQ.JumpMarkers:AnchorWrapper) < prototype(Neos.Fusion:Value) {
+    @context.anchorId = ${CodeQ.JumpMarkers.nodeAnchorId(node)}
     anchor = Neos.Fusion:Tag {
-        attributes.id = ${q(node).property('sectionId')}
+        attributes.id = ${anchorId}
     }
-    value = ${q(node).property('sectionId') ? this.anchor + value : value}
+    value = ${anchorId ? this.anchor + value : value}
 }
