@@ -75,6 +75,7 @@ only content nodes with a jumpMarkerTitle or sectionId will be shown in the list
 ### 3. Render the anchor id in the frontend
 
 `CodeQ.JumpMarkers.nodeAnchorId(node)` returns the `sectionId`, else a slug of the `jumpMarkerTitle`.
+A `sectionId` that fails its validation, for example after an automatic translation, becomes a slug, too.
 Links to a content node use the same value as URI fragment, so render the id with this helper.
 The Fusion prototype `CodeQ.JumpMarkers:NodeAnchorId` is deprecated: it still returns the same value,
 but overrides of its former `renderer` path are ignored.
