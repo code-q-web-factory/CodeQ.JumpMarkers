@@ -51,7 +51,7 @@ class ServicesNodesControllerAspect
         ] = $joinPoint->getMethodArguments();
 
         if ($nodeIdentifiers !== []
-            || array_search('CodeQ.JumpMarkers:Mixin.SectionConfiguration', $nodeTypes) == false) {
+            || !in_array('CodeQ.JumpMarkers:Mixin.SectionConfiguration', $nodeTypes, true)) {
             return $joinPoint->getAdviceChain()->proceed($joinPoint);
         }
 
