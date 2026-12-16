@@ -3933,7 +3933,8 @@ var AnchorView = (_dec = (0, _reactRedux.connect)(function (state) {
 	return {
 		documentNode: _neosUiReduxStore.selectors.CR.Nodes.documentNodeSelector(state),
 		focusedNode: _neosUiReduxStore.selectors.CR.Nodes.focusedSelector(state),
-		transientSectionId: (0, _plowJs.$get)('sectionId.value', _neosUiReduxStore.selectors.UI.Inspector.transientValues(state))
+		transientSectionId: (0, _plowJs.$get)('sectionId.value', _neosUiReduxStore.selectors.UI.Inspector.transientValues(state)),
+		transientJumpMarkerTitle: (0, _plowJs.$get)('jumpMarkerTitle.value', _neosUiReduxStore.selectors.UI.Inspector.transientValues(state))
 	};
 }), _dec2 = (0, _neosUiDecorators.neos)(function (globalRegistry) {
 	return {
@@ -3957,17 +3958,17 @@ var AnchorView = (_dec = (0, _reactRedux.connect)(function (state) {
 			// states: 'default', 'loading' 'copied'
 			copyNeosLinkState: 'default',
 			copyUriState: 'default'
-		}, _this.getSectionId = function () {
-			return _this.props.transientSectionId || (0, _plowJs.$get)('properties.sectionId', _this.props.focusedNode);
+		}, _this.hasAnchor = function () {
+			return Boolean(_this.props.transientSectionId || (0, _plowJs.$get)('properties.sectionId', _this.props.focusedNode) || _this.props.transientJumpMarkerTitle || (0, _plowJs.$get)('properties.jumpMarkerTitle', _this.props.focusedNode));
 		}, _this.copyNeosLinkToClipboard = function () {
-			var documentNodeIdentifier = (0, _plowJs.$get)('identifier', _this.props.documentNode);
-			var link = 'node://' + documentNodeIdentifier + '#' + _this.getSectionId();
+			var link = 'node://' + (0, _plowJs.$get)('identifier', _this.props.focusedNode);
 			_this.copyToClipboard(link);
 			_this.setState({ copyNeosLinkState: 'copied', copyUriState: 'default' });
 		}, _this.copyUriToClipboard = function () {
 			_this.setState({ copyUriState: 'loading' });
-			var redirectUri = (0, _plowJs.$get)('uri', _this.props.documentNode).replace('neos/preview', 'neos/jump-markers-node-to-uri').replace('neos/redirect', 'neos/jump-markers-node-to-uri');
-			fetch(redirectUri).then(function (response) {
+			var redirectUri = new URL((0, _plowJs.$get)('uri', _this.props.documentNode).replace('neos/preview', 'neos/jump-markers-node-to-uri').replace('neos/redirect', 'neos/jump-markers-node-to-uri'), window.location.href);
+			redirectUri.searchParams.set('node', (0, _plowJs.$get)('contextPath', _this.props.focusedNode));
+			fetch(redirectUri.toString()).then(function (response) {
 				return response.json();
 			}).then(function (response) {
 				if (!response.success) {
@@ -3975,7 +3976,7 @@ var AnchorView = (_dec = (0, _reactRedux.connect)(function (state) {
 					alert(response.message);
 					_this.setState({ copyNeosLinkState: 'default', copyUriState: 'default' });
 				} else {
-					_this.copyToClipboard(response.uri + '#' + _this.getSectionId());
+					_this.copyToClipboard(response.uri);
 					_this.setState({ copyNeosLinkState: 'default', copyUriState: 'copied' });
 				}
 			});
@@ -3997,13 +3998,16 @@ var AnchorView = (_dec = (0, _reactRedux.connect)(function (state) {
 		}, _temp), _possibleConstructorReturn(_this, _ret);
 	}
 
+	// The link targets the content node itself, so the URI fragment is resolved when the link is rendered
+
+
 	_createClass(AnchorView, [{
 		key: 'render',
 		value: function render() {
 			var i18nRegistry = this.props.i18nRegistry;
 
 
-			return this.getSectionId() && _react2.default.createElement(
+			return this.hasAnchor() && _react2.default.createElement(
 				'div',
 				{ className: _style2.default.flexAuto },
 				_react2.default.createElement(
@@ -4039,6 +4043,7 @@ var AnchorView = (_dec = (0, _reactRedux.connect)(function (state) {
 	focusedNode: _propTypes2.default.object,
 	documentNode: _propTypes2.default.object,
 	transientSectionId: _propTypes2.default.string,
+	transientJumpMarkerTitle: _propTypes2.default.string,
 
 	i18nRegistry: _propTypes2.default.object.isRequired
 }, _temp2)) || _class) || _class);
