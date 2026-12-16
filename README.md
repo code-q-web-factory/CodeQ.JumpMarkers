@@ -74,10 +74,15 @@ only content nodes with a jumpMarkerTitle or sectionId will be shown in the list
 
 ### 3. Render the anchor id in the frontend
 
+`CodeQ.JumpMarkers.nodeAnchorId(node)` returns the `sectionId`, else a slug of the `jumpMarkerTitle`.
+Links to a content node use the same value as URI fragment, so render the id with this helper.
+The Fusion prototype `CodeQ.JumpMarkers:NodeAnchorId` is deprecated: it still returns the same value,
+but overrides of its former `renderer` path are ignored.
+
 You can either render the id on the item itself with:
 ```
 prototype(Vendor:Site) < prototype(Neos.Neos:ContentComponent) {
-    id = CodeQ.JumpMarkers:NodeAnchorId
+    id = ${CodeQ.JumpMarkers.nodeAnchorId(node)}
     renderer = afx`
         <section id={props.id}>
             ...
@@ -105,10 +110,7 @@ prototype(YOUR.Site:Integration.Organism.HashMenu) < prototype(Neos.Fusion:Compo
         items = ${q(documentNode).children('main').children('[instanceof CodeQ.JumpMarkers:Mixin.SectionConfiguration][jumpMarkerTitle][jumpMarkerTitle!=""][_hidden != TRUE]').get()}
         itemName = 'node'
         itemRenderer = CodeQ.Link:Link {
-            link = CodeQ.JumpMarkers:NodeAnchorId {
-                node = ${node}
-                @process.wrap = ${'#' + value}
-            }
+            link = ${'#' + CodeQ.JumpMarkers.nodeAnchorId(node)}
             label = ${q(node).property('jumpMarkerTitle')}
         }
     }

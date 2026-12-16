@@ -1,6 +1,5 @@
-prototype(CodeQ.JumpMarkers:NodeAnchorId) < prototype(Neos.Fusion:Component) {
-    # api
+# @deprecated Use ${CodeQ.JumpMarkers.nodeAnchorId(node)} instead. Overrides of the former renderer path are ignored.
+prototype(CodeQ.JumpMarkers:NodeAnchorId) < prototype(Neos.Fusion:Value) {
     node = ${node}
-
-    renderer = ${CodeQ.JumpMarkers.nodeAnchorId(props.node)}
+    value = ${CodeQ.JumpMarkers.nodeAnchorId(this.node)}
 }
