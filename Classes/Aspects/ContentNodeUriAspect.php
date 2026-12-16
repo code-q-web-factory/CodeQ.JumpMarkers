@@ -2,6 +2,7 @@
 
 namespace CodeQ\JumpMarkers\Aspects;
 
+use CodeQ\JumpMarkers\Eel\JumpMarkersHelper;
 use Neos\ContentRepository\Exception\NodeException;
 use Neos\Eel\Exception;
 use Neos\Flow\Annotations as Flow;
@@ -67,7 +68,7 @@ class ContentNodeUriAspect
         // generate the uri for the page node with the content node as uri fragment
         $arguments['controllerArguments']['node'] = $pageNode;
         $joinPoint->setMethodArgument('controllerArguments', $arguments['controllerArguments']);
-        $joinPoint->getProxy()->setSection($contentNode->getProperty('sectionId'));
+        $joinPoint->getProxy()->setSection((new JumpMarkersHelper())->nodeAnchorId($contentNode));
 
         $result = $joinPoint->getAdviceChain()->proceed($joinPoint);
 

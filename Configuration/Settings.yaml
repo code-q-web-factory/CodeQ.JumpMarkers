@@ -1,4 +1,7 @@
 Neos:
+  Fusion:
+    defaultContext:
+      CodeQ.JumpMarkers: 'CodeQ\JumpMarkers\Eel\JumpMarkersHelper'
   Flow:
     mvc:
       routes:
