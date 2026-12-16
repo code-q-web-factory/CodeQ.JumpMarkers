@@ -47,6 +47,7 @@ class BackendController extends ActionController
 
     /**
      * Get an uri to a link that might not be live yet.
+     * For a content node, ContentNodeUriAspect turns it into the uri of its document with the anchor id as fragment.
      *
      * The API is very lazily build, mainly focusing on the best case.
      *
@@ -80,8 +81,9 @@ class BackendController extends ActionController
             ]));
         }
         $publicNode = $flowQuery->get(0);
+        $documentNode = (new FlowQuery([$publicNode]))->closest('[instanceof Neos.Neos:Document]')->get(0);
 
-        if(!$publicNode->isVisible()) {
+        if (!$publicNode->isVisible() || $documentNode === null || !$documentNode->isVisible()) {
             exit(json_encode([
                 'success' => false,
                 'message' => 'The requested page is not visible to public visitors.'
