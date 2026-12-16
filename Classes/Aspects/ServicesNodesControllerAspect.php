@@ -36,7 +36,7 @@ class ServicesNodesControllerAspect
     /**
      * @Flow\Around("method(Neos\Neos\Controller\Service\NodesController->indexAction())")
      * @param JoinPointInterface $joinPoint The current join point
-     * @return string The result of the target method if it has not been intercepted
+     * @return mixed The result of the target method, or null so that the controller renders its view with the filtered nodes
      * @throws PropertyNotAccessibleException|NodeException
      */
     public function filterSectionConfigurationsWithoutTitleAndId(JoinPointInterface $joinPoint)
@@ -89,5 +89,6 @@ class ServicesNodesControllerAspect
 
         $view = ObjectAccess::getProperty($joinPoint->getProxy(), 'view', true);
         $view->assign('nodes', $nodes);
+        return null;
     }
 }
